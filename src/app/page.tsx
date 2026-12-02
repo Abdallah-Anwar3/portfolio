@@ -1,6 +1,18 @@
 import Image from "next/image";
-import { experience, profile, projects, skills, ui, type L } from "@/data/content";
-import { aboutExtra, experienceIcons, skillCards, toolTiles } from "@/data/extra";
+import {
+  experience,
+  profile,
+  projects,
+  skills,
+  ui,
+  type L,
+} from "@/data/content";
+import {
+  aboutExtra,
+  experienceIcons,
+  skillCards,
+  toolTiles,
+} from "@/data/extra";
 import { BackToTop } from "@/components/BackToTop";
 import { ContactForm } from "@/components/ContactForm";
 import { CountUp } from "@/components/CountUp";
@@ -60,16 +72,34 @@ function SectionHead({ eyebrow, title }: { eyebrow: L; title: L }) {
       <h2 className="tight mt-2 text-4xl font-bold sm:text-5xl">
         <GradTitle v={title} />
       </h2>
-      <span className="title-bar mx-auto mt-5 block h-1 w-24 rounded-full" aria-hidden="true" />
+      <span
+        className="title-bar mx-auto mt-5 block h-1 w-24 rounded-full"
+        aria-hidden="true"
+      />
     </Reveal>
   );
 }
 
 const orbit: { icon: IconName; pos: string; delay: string; size: string }[] = [
   { icon: "atom", pos: "top-[10%] right-[6%]", delay: "0s", size: "h-14 w-14" },
-  { icon: "database", pos: "top-[26%] left-[2%]", delay: "-1.2s", size: "h-14 w-14" },
-  { icon: "code", pos: "top-[48%] left-[-4%]", delay: "-2.4s", size: "h-16 w-16" },
-  { icon: "server", pos: "bottom-[8%] right-[2%]", delay: "-3.4s", size: "h-14 w-14" },
+  {
+    icon: "database",
+    pos: "top-[26%] left-[2%]",
+    delay: "-1.2s",
+    size: "h-14 w-14",
+  },
+  {
+    icon: "code",
+    pos: "top-[48%] left-[-4%]",
+    delay: "-2.4s",
+    size: "h-16 w-16",
+  },
+  {
+    icon: "server",
+    pos: "bottom-[8%] right-[2%]",
+    delay: "-3.4s",
+    size: "h-14 w-14",
+  },
 ];
 
 function Hero() {
@@ -111,7 +141,10 @@ function Hero() {
               <T v={profile.intro} />
             </p>
           </Reveal>
-          <Reveal delay={400} className="mt-9 flex flex-wrap items-center gap-4">
+          <Reveal
+            delay={400}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
             <a
               href="#projects"
               className="btn-grad inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-medium"
@@ -146,8 +179,14 @@ function Hero() {
 
         <Reveal variant="zoom" delay={200}>
           <div className="relative mx-auto aspect-square w-[min(84vw,27rem)]">
-            <span className="ring-dashed absolute inset-0 rounded-full border border-dashed border-accent/40" aria-hidden="true" />
-            <span className="absolute inset-[10%] rounded-full border border-accent/25" aria-hidden="true" />
+            <span
+              className="ring-dashed absolute inset-0 rounded-full border border-dashed border-accent/40"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute inset-[10%] rounded-full border border-accent/25"
+              aria-hidden="true"
+            />
             <div className="photo-ring absolute inset-[15%] rounded-full p-1.5">
               <Image
                 src={photo.src}
@@ -193,7 +232,10 @@ function CodeCard() {
   const v = "text-[#38bdf8]"; // names and booleans
   const c = "text-[#64748b]"; // comments
   return (
-    <div dir="ltr" className="overflow-hidden rounded-2xl border border-line bg-[#0b1224] text-[#e2e8f0] shadow-2xl">
+    <div
+      dir="ltr"
+      className="overflow-hidden rounded-2xl border border-line bg-[#0b1224] text-[#e2e8f0] shadow-2xl"
+    >
       <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-5 py-3">
         <span className="flex gap-2" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-[#ef4444]" />
@@ -206,24 +248,38 @@ function CodeCard() {
         <code>
           <span className={c}>{"// who I am, in short"}</span>
           {"\n"}
-          <span className={kw}>const</span> <span className={v}>abdallah</span> = {"{"}
+          <span className={kw}>const</span> <span className={v}>abdallah</span>{" "}
+          = {"{"}
           {"\n  "}
-          <span className={k}>name</span>: <span className={s}>&quot;Abdallah Anwar&quot;</span>,{"\n  "}
-          <span className={k}>title</span>: <span className={s}>&quot;Full-Stack Developer&quot;</span>,{"\n  "}
-          <span className={k}>studies</span>: <span className={s}>&quot;Computer Science, Zagazig University&quot;</span>,
-          {"\n  "}
-          <span className={k}>location</span>: <span className={s}>&quot;Egypt&quot;</span>,{"\n  "}
-          <span className={k}>stack</span>: [<span className={s}>&quot;React&quot;</span>,{" "}
-          <span className={s}>&quot;Next.js&quot;</span>, <span className={s}>&quot;Node.js&quot;</span>],{"\n  "}
-          <span className={k}>databases</span>: [<span className={s}>&quot;MongoDB&quot;</span>,{" "}
-          <span className={s}>&quot;MySQL&quot;</span>, <span className={s}>&quot;PostgreSQL&quot;</span>],{"\n  "}
-          <span className={k}>openTo</span>: [<span className={s}>&quot;internships&quot;</span>,{" "}
-          <span className={s}>&quot;junior roles&quot;</span>],{"\n  "}
+          <span className={k}>name</span>:{" "}
+          <span className={s}>&quot;Abdallah Anwar&quot;</span>,{"\n  "}
+          <span className={k}>title</span>:{" "}
+          <span className={s}>&quot;Full-Stack Developer&quot;</span>,{"\n  "}
+          <span className={k}>studies</span>:{" "}
+          <span className={s}>
+            &quot;Computer Science, Zagazig University&quot;
+          </span>
+          ,{"\n  "}
+          <span className={k}>location</span>:{" "}
+          <span className={s}>&quot;Egypt&quot;</span>,{"\n  "}
+          <span className={k}>stack</span>: [
+          <span className={s}>&quot;React&quot;</span>,{" "}
+          <span className={s}>&quot;Next.js&quot;</span>,{" "}
+          <span className={s}>&quot;Node.js&quot;</span>],{"\n  "}
+          <span className={k}>databases</span>: [
+          <span className={s}>&quot;MongoDB&quot;</span>,{" "}
+          <span className={s}>&quot;MySQL&quot;</span>,{" "}
+          <span className={s}>&quot;PostgreSQL&quot;</span>],{"\n  "}
+          <span className={k}>openTo</span>: [
+          <span className={s}>&quot;internships&quot;</span>,{" "}
+          <span className={s}>&quot;junior roles&quot;</span>,{" "}
+          <span className={s}>&quot;freelance&quot;</span>],{" "}
           <span className={k}>available</span>: <span className={v}>true</span>
           {"\n"}
           {"};"}
           {"\n\n"}
-          <span className={kw}>export default</span> <span className={v}>abdallah</span>;
+          <span className={kw}>export default</span>{" "}
+          <span className={v}>abdallah</span>;
         </code>
       </pre>
     </div>
@@ -234,7 +290,10 @@ function About() {
   const techCount = new Set(skills.flatMap((s) => s.items)).size;
   const stats: { value: number; label: L }[] = [
     { value: projects.length, label: ui.about.stats.projects },
-    { value: projects.filter((p) => p.live).length, label: ui.about.stats.demos },
+    {
+      value: projects.filter((p) => p.live).length,
+      label: ui.about.stats.demos,
+    },
     { value: techCount, label: ui.about.stats.tech },
   ];
   return (
@@ -317,7 +376,10 @@ function About() {
               <ul className="mt-4 flex flex-col gap-3">
                 {profile.services.map((s) => (
                   <li key={s.en} className="flex items-start gap-3">
-                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full btn-grad" aria-hidden="true" />
+                    <span
+                      className="mt-2.5 h-2 w-2 shrink-0 rounded-full btn-grad"
+                      aria-hidden="true"
+                    />
                     <span>
                       <T v={s} />
                     </span>
@@ -349,7 +411,10 @@ function Skills() {
                     <TechIcon name={c.name} size={32} />
                   </span>
                 </div>
-                <span className="skill-line mt-4 block h-1.5 rounded-full" aria-hidden="true" />
+                <span
+                  className="skill-line mt-4 block h-1.5 rounded-full"
+                  aria-hidden="true"
+                />
                 <p className="mt-4 text-muted">
                   <T v={c.desc} />
                 </p>
@@ -389,16 +454,31 @@ function Experience() {
   return (
     <section id="experience" className="border-y border-line bg-surface/50">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-        <SectionHead eyebrow={ui.experience.eyebrow} title={ui.experience.title} />
+        <SectionHead
+          eyebrow={ui.experience.eyebrow}
+          title={ui.experience.title}
+        />
         <ol className="timeline relative mt-16">
           {experience.map((e, i) => (
-            <li key={e.title.en} className="relative pb-12 ps-12 last:pb-0 md:ps-0">
-              <span className="timeline-dot absolute top-8 h-4 w-4 rounded-full btn-grad ring-4 ring-canvas" aria-hidden="true" />
-              <Reveal delay={i * 120} className={`md:w-[calc(50%-3rem)] ${i % 2 === 1 ? "md:ms-auto" : ""}`}>
+            <li
+              key={`${e.when.en}-${e.title.en}`}
+              className="relative pb-12 ps-12 last:pb-0 md:ps-0"
+            >
+              <span
+                className="timeline-dot absolute top-8 h-4 w-4 rounded-full btn-grad ring-4 ring-canvas"
+                aria-hidden="true"
+              />
+              <Reveal
+                delay={i * 120}
+                className={`md:w-[calc(50%-3rem)] ${i % 2 === 1 ? "md:ms-auto" : ""}`}
+              >
                 <div className="card-hover rounded-2xl border border-line bg-surface p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-accent">
-                      <Icon name={experienceIcons[i] ?? "briefcase"} size={26} />
+                      <Icon
+                        name={experienceIcons[i] ?? "briefcase"}
+                        size={26}
+                      />
                     </span>
                     <span className="rounded-lg bg-accent/15 px-3 py-1 text-sm font-medium text-accent">
                       <T v={e.when} />
@@ -458,7 +538,11 @@ function Contact() {
           </p>
           <ul className="mt-8 flex flex-col gap-4">
             <InfoRow icon="mail" label={ui.contact.email}>
-              <a href={`mailto:${profile.email}`} dir="ltr" className="inline-block whitespace-nowrap hover:text-accent">
+              <a
+                href={`mailto:${profile.email}`}
+                dir="ltr"
+                className="inline-block whitespace-nowrap hover:text-accent"
+              >
                 {profile.email}
               </a>
             </InfoRow>

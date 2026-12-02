@@ -87,8 +87,8 @@ export const profile = {
     },
   ] as L[],
   contactLead: {
-    en: "Open to internships and junior roles. Send me a message, or reach me on email or WhatsApp.",
-    ar: "متاح للتدريب والوظائف المبتدئة. أرسل لي رسالة، أو تواصل معي على البريد الإلكتروني أو واتساب.",
+    en: "Open to internships, junior roles and freelance work. Send me a message, or reach me on email or WhatsApp.",
+    ar: "متاح للتدريب والوظائف المبتدئة والعمل الحر. أرسل لي رسالة، أو تواصل معي على البريد الإلكتروني أو واتساب.",
   },
   footerBio: {
     en: "Full-stack developer building Arabic-friendly web apps with React, Next.js and Node.js.",
@@ -151,11 +151,62 @@ export const skills: { title: L; items: string[] }[] = [
   },
   {
     title: { en: "Also", ar: "أيضًا" },
-    items: ["Python", "C++", "OOP", "Data structures", "Algorithms"],
+    items: ["Python", "Java", "C++", "OOP", "Data structures", "Algorithms"],
   },
 ];
 
 export const experience: { when: L; title: L; place: L; note: L }[] = [
+  {
+    when: { en: "2026 to 2027", ar: "2026 إلى 2027" },
+    title: {
+      en: "Back-end development with Node.js",
+      ar: "تطوير الواجهة الخلفية بـ Node.js",
+    },
+    place: { en: "Route Academy", ar: "أكاديمية Route" },
+    note: {
+      en: "In progress. Node.js internals, HTTP servers, Express.js, REST APIs, SQL with MySQL and Sequelize, MongoDB with Mongoose, SQL injection protection, design patterns, TypeScript and OOP, Docker, and NestJS.",
+      ar: "جارٍ. أساسيات Node.js وخوادم HTTP وExpress.js وREST APIs وSQL مع MySQL وSequelize وMongoDB مع Mongoose والحماية من SQL injection وأنماط التصميم وTypeScript وOOP وDocker وNestJS.",
+    },
+  },
+  {
+    when: { en: "2025 to 2026", ar: "2025 إلى 2026" },
+    title: {
+      en: "Front-end development with React and Next.js",
+      ar: "تطوير الواجهة الأمامية بـ React وNext.js",
+    },
+    place: { en: "Route Academy", ar: "أكاديمية Route" },
+    note: {
+      en: "A six-month course on building modern front ends with React and Next.js.",
+      ar: "كورس لمدة ستة أشهر عن بناء واجهات أمامية حديثة بـ React وNext.js.",
+    },
+  },
+  {
+    when: { en: "2025", ar: "2025" },
+    title: {
+      en: "Front-end development with React and Next.js",
+      ar: "تطوير الواجهة الأمامية بـ React وNext.js",
+    },
+    place: {
+      en: "IT Consulting and Research Center, Faculty of Computers and Informatics, Zagazig University",
+      ar: "مركز الاستشارات والبحوث في تكنولوجيا المعلومات، كلية الحاسبات والمعلومات، جامعة الزقازيق",
+    },
+    note: {
+      en: "A university course on React and Next.js.",
+      ar: "كورس جامعي عن React وNext.js.",
+    },
+  },
+  {
+    when: { en: "2025", ar: "2025" },
+    title: {
+      en: "HTML, CSS and JavaScript",
+      ar: "HTML وCSS وJavaScript",
+    },
+    place: { en: "Yanfaa platform", ar: "منصة ينفع" },
+    note: {
+      en: "The web fundamentals: page structure, styling, and JavaScript programming.",
+      ar: "أساسيات الويب: بناء الصفحات والتنسيق وبرمجة JavaScript.",
+    },
+  },
   {
     when: { en: "2024 to 2025", ar: "2024 إلى 2025" },
     title: {
@@ -179,8 +230,8 @@ export const experience: { when: L; title: L; place: L; note: L }[] = [
       ar: "كلية الحاسبات والمعلومات، جامعة الزقازيق",
     },
     note: {
-      en: "Data structures, algorithms, SQL, C++, and networking.",
-      ar: "هياكل البيانات والخوارزميات وSQL وC++ والشبكات.",
+      en: "Coursework in data structures, algorithms, SQL, C++, Java, Python, data analysis, data science, big data, machine learning, networking, and cybersecurity fundamentals.",
+      ar: "مواد في هياكل البيانات والخوارزميات وSQL وC++ وJava وPython وتحليل البيانات وعلوم البيانات والبيج داتا وتعلم الآلة والشبكات وأساسيات الأمن السيبراني.",
     },
   },
 ];
@@ -394,8 +445,8 @@ export const navItems: { id: string; label: L }[] = [
 export const ui = {
   hero: {
     badge: {
-      en: "Open to internships and junior roles",
-      ar: "متاح للتدريب والوظائف المبتدئة",
+      en: "Open to internships, junior roles and freelance",
+      ar: "متاح للتدريب والوظائف المبتدئة والعمل الحر",
     } as L,
     hello: { en: "Hi, I'm", ar: "مرحبًا، أنا" } as L,
     viewWork: { en: "View my work", ar: "استعرض أعمالي" } as L,
@@ -434,7 +485,10 @@ export const ui = {
   },
   experience: {
     eyebrow: { en: "My path", ar: "مسيرتي" } as L,
-    title: { en: "Experience and education", ar: "الخبرة والتعليم" } as L,
+    title: {
+      en: "Experience, courses and education",
+      ar: "الخبرة والكورسات والتعليم",
+    } as L,
   },
   contact: {
     eyebrow: { en: "Contact", ar: "تواصل" } as L,

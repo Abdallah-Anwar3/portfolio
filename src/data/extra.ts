@@ -8,9 +8,18 @@ export const aboutExtra = {
     ar: "أبني تطبيقات الويب من الواجهة حتى قاعدة البيانات",
   } as L,
   pills: [
-    { icon: "cap" as const, label: { en: "Computer Science", ar: "علوم الحاسب" } as L },
-    { icon: "pin" as const, label: { en: "Zagazig University", ar: "جامعة الزقازيق" } as L },
-    { icon: "code" as const, label: { en: "Full-stack", ar: "Full-Stack" } as L },
+    {
+      icon: "cap" as const,
+      label: { en: "Computer Science", ar: "علوم الحاسب" } as L,
+    },
+    {
+      icon: "pin" as const,
+      label: { en: "Zagazig University", ar: "جامعة الزقازيق" } as L,
+    },
+    {
+      icon: "code" as const,
+      label: { en: "Full-stack", ar: "Full-Stack" } as L,
+    },
   ],
 };
 
@@ -93,7 +102,14 @@ export const toolTiles = [
   "Vercel",
 ];
 
-export const experienceIcons = ["briefcase", "cap"] as const;
+export const experienceIcons = [
+  "code",
+  "code",
+  "cap",
+  "code",
+  "briefcase",
+  "cap",
+] as const;
 
 export const formText = {
   sending: { en: "Sending...", ar: "جارٍ الإرسال..." } as L,
