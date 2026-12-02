@@ -111,6 +111,12 @@ html[lang="ar"] .tight {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  /* The gradient is only painted inside the element box, so give marks above and below the
+     letters (like the hamza on the Arabic alef) room, or they get cut off. */
+  padding-block: 0.18em;
+}
+html[lang="ar"] .grad-text {
+  line-height: 1.45;
 }
 
 .btn-grad {

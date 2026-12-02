@@ -176,8 +176,8 @@ export const experience: { when: L; title: L; place: L; note: L }[] = [
     },
     place: { en: "Route Academy", ar: "أكاديمية Route" },
     note: {
-      en: "A six-month course on building modern front ends with React and Next.js.",
-      ar: "كورس لمدة ستة أشهر عن بناء واجهات أمامية حديثة بـ React وNext.js.",
+      en: "HTML, CSS and JavaScript, TypeScript, Tailwind CSS, React (components, hooks, routing, forms, state management and data fetching), and Next.js (App Router, rendering and routing).",
+      ar: "HTML وCSS وJavaScript وTypeScript وTailwind CSS وReact (المكونات والـ hooks والتوجيه والنماذج وإدارة الحالة وجلب البيانات) وNext.js (App Router والـ rendering والتوجيه).",
     },
   },
   {
@@ -191,8 +191,8 @@ export const experience: { when: L; title: L; place: L; note: L }[] = [
       ar: "مركز الاستشارات والبحوث في تكنولوجيا المعلومات، كلية الحاسبات والمعلومات، جامعة الزقازيق",
     },
     note: {
-      en: "A university course on React and Next.js.",
-      ar: "كورس جامعي عن React وNext.js.",
+      en: "React components, props and state, hooks, routing, working with APIs, and the basics of Next.js.",
+      ar: "مكونات React والـ props والحالة والـ hooks والتوجيه والتعامل مع الـ APIs وأساسيات Next.js.",
     },
   },
   {
