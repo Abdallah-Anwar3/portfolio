@@ -431,6 +431,35 @@ export const projects: Project[] = [
     cover: { type: "wordmark", text: "AURA" },
     shots: [],
   },
+  {
+    slug: "athar",
+    year: "2026",
+    category: "frontend",
+    title: { en: "Athar Al Oud", ar: "أثر العود" },
+    tagline: {
+      en: "Arabic right-to-left perfume catalog with collections, smart filtering, and product pages.",
+      ar: "كتالوج عربي RTL لبراند عطور يضم الأقسام والمنتجات والفلترة وصفحات تفصيلية لكل عطر.",
+    },
+    description: {
+      en: [
+        "An Arabic, right-to-left storefront catalog for the Athar Al Oud perfume brand. Visitors browse curated collections, filter products by category and scent profile, and view dedicated product pages with fragrance notes.",
+        "Built with Next.js as a static export deployed on Cloudflare Pages for fast load times and clean SEO across every collection and product route.",
+      ],
+      ar: [
+        "كتالوج عربي من اليمين إلى اليسار لبراند عطور أثر العود. يتيح للزوار تصفّح المجموعات، وفلترة المنتجات حسب القسم والطابع العطري، واستعراض صفحات تفصيلية لكل منتج مع مكوناته العطرية.",
+        "مبني بـ Next.js كـ static export ومنشور على Cloudflare Pages لتحميل سريع وتهيئة نظيفة لمحركات البحث في كل صفحات الأقسام والمنتجات.",
+      ],
+    },
+    role: {
+      en: "UI/UX design and front end",
+      ar: "تصميم UI/UX والواجهة الأمامية",
+    },
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    live: "https://athar-aloud.pages.dev",
+    repo: "https://github.com/Abdallah-Anwar3/Perfume-brand",
+    cover: { type: "wordmark", text: "أثر" },
+    shots: [],
+  },
 ];
 
 export const navItems: { id: string; label: L }[] = [
