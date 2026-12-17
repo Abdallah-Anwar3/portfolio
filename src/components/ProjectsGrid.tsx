@@ -19,7 +19,14 @@ export function ProjectsGrid() {
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects" className="flex flex-wrap justify-center gap-3">
+      <div
+        role="group"
+        aria-labelledby="projects-filter-label"
+        className="flex flex-wrap justify-center gap-3"
+      >
+        <span id="projects-filter-label" className="sr-only">
+          <T v={{ en: "Filter projects", ar: "تصفية المشاريع" }} />
+        </span>
         {filters.map((f) => (
           <button
             key={f}
@@ -45,9 +52,16 @@ export function ProjectsGrid() {
           >
             <Link
               href={`/projects/${p.slug}`}
-              aria-label={`${p.title.en}: ${ui.projects.details.en}`}
               className="group block overflow-hidden border-b border-line bg-canvas"
             >
+              <span className="sr-only">
+                <T
+                  v={{
+                    en: `${p.title.en}: ${ui.projects.details.en}`,
+                    ar: `${p.title.ar}: ${ui.projects.details.ar}`,
+                  }}
+                />
+              </span>
               <div className="transition-transform duration-500 group-hover:scale-105">
                 <ProjectCover project={p} />
               </div>
@@ -59,10 +73,17 @@ export function ProjectsGrid() {
                     <a
                       href={p.repo}
                       target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${p.title.en}: ${ui.projects.source.en}`}
+                      rel="noopener noreferrer"
                       className={iconBtn}
                     >
+                      <span className="sr-only">
+                        <T
+                          v={{
+                            en: `${p.title.en}: ${ui.projects.source.en}`,
+                            ar: `${p.title.ar}: ${ui.projects.source.ar}`,
+                          }}
+                        />
+                      </span>
                       <Icon name="github" size={18} />
                     </a>
                   ) : null}
@@ -70,10 +91,17 @@ export function ProjectsGrid() {
                     <a
                       href={p.live}
                       target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${p.title.en}: ${ui.projects.liveDemo.en}`}
+                      rel="noopener noreferrer"
                       className={iconBtn}
                     >
+                      <span className="sr-only">
+                        <T
+                          v={{
+                            en: `${p.title.en}: ${ui.projects.liveDemo.en}`,
+                            ar: `${p.title.ar}: ${ui.projects.liveDemo.ar}`,
+                          }}
+                        />
+                      </span>
                       <Icon name="eye" size={18} />
                     </a>
                   ) : null}
@@ -88,9 +116,13 @@ export function ProjectsGrid() {
               <p className="mt-2 flex-1 text-muted">
                 <T v={p.tagline} />
               </p>
-              <ul className="mt-4 flex flex-wrap gap-2" dir="ltr">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {p.stack.map((s) => (
-                  <li key={s} className="rounded-lg bg-canvas px-2.5 py-1 text-xs text-muted">
+                  <li
+                    key={s}
+                    dir="ltr"
+                    className="rounded-lg bg-canvas px-2.5 py-1 text-xs text-muted"
+                  >
                     {s}
                   </li>
                 ))}

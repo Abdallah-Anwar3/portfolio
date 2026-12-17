@@ -123,24 +123,24 @@ function SectionHead({ eyebrow, title }: { eyebrow: L; title: L }) {
 }
 
 const orbit: { icon: IconName; pos: string; delay: string; size: string }[] = [
-  { icon: "atom", pos: "top-[10%] right-[6%]", delay: "0s", size: "h-14 w-14" },
+  { icon: "atom", pos: "top-[10%] right-[4%] sm:right-[6%]", delay: "0s", size: "h-11 w-11 sm:h-14 sm:w-14" },
   {
     icon: "database",
-    pos: "top-[26%] left-[2%]",
+    pos: "top-[24%] left-[2%]",
     delay: "-1.2s",
-    size: "h-14 w-14",
+    size: "h-11 w-11 sm:h-14 sm:w-14",
   },
   {
     icon: "code",
-    pos: "top-[48%] left-[-4%]",
+    pos: "top-[50%] left-0 sm:left-[-4%]",
     delay: "-2.4s",
-    size: "h-16 w-16",
+    size: "h-12 w-12 sm:h-16 sm:w-16",
   },
   {
     icon: "server",
     pos: "bottom-[8%] right-[2%]",
     delay: "-3.4s",
-    size: "h-14 w-14",
+    size: "h-11 w-11 sm:h-14 sm:w-14",
   },
 ];
 
@@ -151,10 +151,10 @@ function Hero() {
       <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2">
         <div>
           <div>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-500">
+            <p className="inline-flex items-center gap-2.5 rounded-2xl border border-success/40 bg-success/10 px-4 py-1.5 text-sm font-medium leading-snug text-success sm:rounded-full">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="ping absolute inline-flex h-full w-full rounded-full bg-success opacity-60" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
               </span>
               <T v={ui.hero.badge} />
             </p>
@@ -163,13 +163,13 @@ function Hero() {
             <p className="mt-8 text-xl text-muted">
               <T v={ui.hero.hello} /> <span aria-hidden="true">👋</span>
             </p>
-            <h1 className="grad-text tight mt-1 pb-2 text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-[1.1]">
+            <h1 className="grad-text tight mt-1 pb-2 text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[1.1]">
               <T v={profile.name} />
             </h1>
           </div>
           <div>
             <p className="mt-3 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface py-2 pe-5 ps-2 text-lg font-semibold">
-              <span className="btn-grad grid h-9 w-9 place-items-center rounded-xl">
+              <span className="btn-grad grid h-9 w-9 shrink-0 place-items-center rounded-xl">
                 <Icon name="code" size={18} />
               </span>
               <T v={profile.title} />
@@ -200,10 +200,11 @@ function Hero() {
             </a>
           </div>
           <div>
-            <ul className="mt-10 flex flex-wrap gap-3" dir="ltr">
+            <ul className="mt-10 flex flex-wrap gap-3">
               {profile.heroTech.map((t) => (
                 <li
                   key={t}
+                  dir="ltr"
                   className="chip-hover inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium"
                 >
                   {t}
@@ -243,7 +244,7 @@ function Hero() {
               style={{ animationDelay: o.delay }}
               className={`float absolute ${o.pos} ${o.size} grid place-items-center rounded-2xl border border-line bg-surface/90 text-accent shadow-lg backdrop-blur`}
             >
-              <Icon name={o.icon} size={26} />
+              <Icon name={o.icon} size={22} />
             </span>
           ))}
         </div>
@@ -341,14 +342,14 @@ function About() {
           <Reveal>
             <CodeCard />
           </Reveal>
-          <div className="mt-6 grid grid-cols-3 gap-4">
+          <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">
             {stats.map((s, i) => (
               <Reveal key={s.label.en} delay={i * 100}>
-                <div className="card-hover rounded-2xl border border-line bg-surface p-4 text-center">
-                  <p className="grad-text text-3xl font-extrabold sm:text-4xl">
+                <div className="card-hover h-full rounded-2xl border border-line bg-surface p-3 text-center sm:p-4">
+                  <p className="grad-text text-2xl font-extrabold sm:text-4xl">
                     <CountUp value={s.value} />
                   </p>
-                  <p className="mt-1 text-sm text-muted">
+                  <p className="mt-1 text-xs text-muted sm:text-sm">
                     <T v={s.label} />
                   </p>
                 </div>
@@ -362,7 +363,7 @@ function About() {
                   <a
                     href={l.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={l.label}
                     className="social-btn grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface"
                   >
@@ -578,7 +579,7 @@ function Contact() {
               <a
                 href={`mailto:${profile.email}`}
                 dir="ltr"
-                className="inline-block whitespace-nowrap hover:text-accent"
+                className="inline-block break-all hover:text-accent sm:whitespace-nowrap"
               >
                 {profile.email}
               </a>
@@ -587,7 +588,7 @@ function Contact() {
               <a
                 href={profile.whatsapp.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 dir="ltr"
                 className="inline-block hover:text-accent"
               >
@@ -607,7 +608,7 @@ function Contact() {
                 <a
                   href={l.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={l.label}
                   className="social-btn grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface"
                 >

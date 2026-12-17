@@ -10,6 +10,8 @@
   --accent: #22d3ee;
   --accent2: #3b82f6;
   --accent-ink: #ffffff;
+  --success: #34d399;
+  --danger: #f87171;
   --line: rgb(148 163 184 / 0.2);
   --grad: linear-gradient(135deg, #22d3ee, #3b82f6);
   --grad-btn: linear-gradient(135deg, #0e9ec2, #2563eb);
@@ -21,10 +23,12 @@
   --surface: #ffffff;
   --fg: #0f172a;
   --muted: #526078;
-  --accent: #0891b2;
+  --accent: #0e7490;
   --accent2: #2563eb;
+  --success: #047857;
+  --danger: #b91c1c;
   --line: rgb(15 23 42 / 0.13);
-  --grad: linear-gradient(135deg, #0891b2, #2563eb);
+  --grad: linear-gradient(135deg, #0e7490, #2563eb);
   color-scheme: light;
 }
 
@@ -36,6 +40,8 @@
   --color-accent: var(--accent);
   --color-accent2: var(--accent2);
   --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
   --color-line: var(--line);
   --font-sans: "Readex Pro Variable", ui-sans-serif, system-ui, sans-serif;
 }

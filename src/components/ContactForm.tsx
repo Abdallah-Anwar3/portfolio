@@ -151,7 +151,7 @@ export function ContactForm() {
         {status === "sent" ? (
           <p
             role="status"
-            className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-emerald-500"
+            className="rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-success"
           >
             <T v={formText.sent} />
           </p>
@@ -159,7 +159,7 @@ export function ContactForm() {
         {status === "error" || status === "timeout" ? (
           <p
             role="alert"
-            className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-red-400"
+            className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-danger"
           >
             <T v={status === "timeout" ? formText.timeout : formText.error} />{" "}
             <a href={fallbackHref} className="link-line font-medium">

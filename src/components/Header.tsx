@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { navItems, ui } from "@/data/content";
+import { navItems, profile, ui } from "@/data/content";
 import { Icon } from "./Icons";
 import { LangToggle } from "./LangToggle";
 import { ThemeToggle } from "./ThemeToggle";
@@ -28,6 +28,15 @@ export function Header({ home = false }: { home?: boolean }) {
     return () => io.disconnect();
   }, [home]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const href = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (
@@ -41,14 +50,16 @@ export function Header({ home = false }: { home?: boolean }) {
       <div className="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href={home ? "#hero" : "/"}
-          aria-label="Abdallah Anwar, home"
           className="flex items-center gap-3 text-xl font-bold"
         >
-          <span className="btn-grad grid h-11 w-11 place-items-center rounded-xl">
+          <span className="btn-grad grid h-11 w-11 shrink-0 place-items-center rounded-xl">
             <Icon name="code" size={22} />
           </span>
           <span className="grad-text hidden sm:inline">
-            <T v={{ en: "Abdallah Anwar", ar: "عبدالله أنور" }} />
+            <T v={profile.name} />
+          </span>
+          <span className="sr-only sm:hidden">
+            <T v={profile.name} />
           </span>
         </Link>
 
@@ -79,9 +90,11 @@ export function Header({ home = false }: { home?: boolean }) {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label="Menu / القائمة"
             className="grid h-9 w-9 place-items-center rounded-xl border border-line bg-surface lg:hidden"
           >
+            <span className="sr-only">
+              <T v={ui.menu} />
+            </span>
             <Icon name={open ? "close" : "menu"} size={18} />
           </button>
         </div>
@@ -94,19 +107,23 @@ export function Header({ home = false }: { home?: boolean }) {
           className="border-t border-line bg-canvas px-5 py-3 lg:hidden"
         >
           <ul className="mx-auto flex max-w-6xl flex-col">
-            {navItems.map((n) => (
-              <li key={n.id}>
-                <Link
-                  href={href(n.id)}
-                  onClick={() => setOpen(false)}
-                  className={`block rounded-lg px-3 py-3 ${
-                    home && active === n.id ? "bg-surface font-medium text-accent" : "text-muted"
-                  }`}
-                >
-                  <T v={n.label} />
-                </Link>
-              </li>
-            ))}
+            {navItems.map((n) => {
+              const on = home && active === n.id;
+              return (
+                <li key={n.id}>
+                  <Link
+                    href={href(n.id)}
+                    onClick={() => setOpen(false)}
+                    aria-current={on ? "true" : undefined}
+                    className={`block rounded-lg px-3 py-3 ${
+                      on ? "bg-surface font-medium text-accent" : "text-muted"
+                    }`}
+                  >
+                    <T v={n.label} />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       ) : null}

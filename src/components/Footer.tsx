@@ -53,25 +53,24 @@ export function Footer({ home = false }: { home?: boolean }) {
           </p>
           <ul className="mt-4 flex flex-col gap-3">
             <li>
-              <a href={`mailto:${profile.email}`} className={`${link} whitespace-nowrap`} dir="ltr">
-                <Icon name="mail" size={18} />
-                {profile.email}
+              <a href={`mailto:${profile.email}`} className={`${link} break-all sm:whitespace-nowrap`}>
+                <Icon name="mail" size={18} className="shrink-0" />
+                <span dir="ltr">{profile.email}</span>
               </a>
             </li>
             <li>
               <a
                 href={profile.whatsapp.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className={`${link} whitespace-nowrap`}
-                dir="ltr"
               >
-                <Icon name="whatsapp" size={18} />
-                {profile.whatsapp.display}
+                <Icon name="whatsapp" size={18} className="shrink-0" />
+                <span dir="ltr">{profile.whatsapp.display}</span>
               </a>
             </li>
             <li className="inline-flex items-center gap-2.5 text-muted">
-              <Icon name="pin" size={18} />
+              <Icon name="pin" size={18} className="shrink-0" />
               <T v={profile.location} />
             </li>
           </ul>

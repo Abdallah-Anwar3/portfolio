@@ -16,12 +16,10 @@ export function LangToggle({ className }: { className?: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className={className}
-      aria-label="Switch language / تبديل اللغة"
-    >
+    <button type="button" onClick={toggle} className={className}>
+      <span className="sr-only">
+        <T v={{ en: "Switch language to ", ar: "تبديل اللغة إلى " }} />
+      </span>
       <T v={ui.switchLang} />
     </button>
   );
