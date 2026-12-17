@@ -533,10 +533,6 @@ export const ui = {
       email: { en: "Your email", ar: "بريدك الإلكتروني" } as L,
       message: { en: "Message", ar: "رسالتك" } as L,
       send: { en: "Send message", ar: "أرسل الرسالة" } as L,
-      note: {
-        en: "This opens your email app with the message filled in.",
-        ar: "سيفتح هذا تطبيق البريد لديك والرسالة جاهزة.",
-      } as L,
       subject: {
         en: "Message from your portfolio",
         ar: "رسالة من البورتفوليو",

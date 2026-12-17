@@ -22,7 +22,7 @@ import { Header } from "@/components/Header";
 import { Icon, TechIcon, type IconName } from "@/components/Icons";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Reveal } from "@/components/Reveal";
-import { T } from "@/components/T";
+import { Paragraphs, T } from "@/components/T";
 
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -381,11 +381,7 @@ function About() {
               <T v={aboutExtra.headline} />
             </h3>
             <div className="mt-6 flex max-w-[60ch] flex-col gap-4 text-lg text-muted">
-              {profile.about.en.map((_, i) => (
-                <p key={i}>
-                  <T v={{ en: profile.about.en[i], ar: profile.about.ar[i] }} />
-                </p>
-              ))}
+              <Paragraphs v={profile.about} />
             </div>
           </Reveal>
           <Reveal delay={100}>

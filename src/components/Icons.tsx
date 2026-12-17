@@ -7,8 +7,6 @@ export type IconName =
   | "facebook"
   | "menu"
   | "close"
-  | "down"
-  | "external"
   | "code"
   | "atom"
   | "server"
@@ -19,7 +17,6 @@ export type IconName =
   | "rocket"
   | "send"
   | "eye"
-  | "check"
   | "cap"
   | "briefcase"
   | "arrowRight";
@@ -61,14 +58,6 @@ const paths: Record<IconName, React.ReactNode> = {
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   close: <path d="M18 6 6 18M6 6l12 12" />,
-  down: <path d="M12 5v14M19 12l-7 7-7-7" />,
-  external: (
-    <>
-      <path d="M15 3h6v6" />
-      <path d="M10 14 21 3" />
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-    </>
-  ),
   code: (
     <>
       <path d="m16 18 6-6-6-6" />
@@ -136,7 +125,6 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="12" cy="12" r="3" />
     </>
   ),
-  check: <path d="M20 6 9 17l-5-5" />,
   cap: (
     <>
       <path d="M22 10 12 5 2 10l10 5 10-5z" />
