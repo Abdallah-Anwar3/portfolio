@@ -12,12 +12,12 @@ export function CountUp({ value }: { value: number }) {
     if (!el || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    setN(0);
     let raf = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
+        setN(0);
         const start = performance.now();
         const duration = 1000;
         const tick = (now: number) => {

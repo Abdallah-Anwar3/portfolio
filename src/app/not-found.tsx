@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { T } from "@/components/T";
@@ -19,9 +20,9 @@ export default function NotFound() {
             }}
           />
         </p>
-        <a href="/" className="btn-grad mt-10 inline-block rounded-xl px-8 py-3 font-medium">
+        <Link href="/" className="btn-grad mt-10 inline-block rounded-xl px-8 py-3 font-medium">
           <T v={{ en: "Back to home", ar: "العودة للرئيسية" }} />
-        </a>
+        </Link>
       </main>
       <Footer />
     </>

@@ -108,43 +108,40 @@ function Hero() {
     <section id="hero" className="hero-bg relative overflow-hidden">
       <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2">
         <div>
-          <Reveal delay={0}>
+          <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-500">
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               <T v={ui.hero.badge} />
             </p>
-          </Reveal>
-          <Reveal delay={100}>
+          </div>
+          <div>
             <p className="mt-8 text-xl text-muted">
               <T v={ui.hero.hello} /> <span aria-hidden="true">👋</span>
             </p>
             <h1 className="grad-text tight mt-1 pb-2 text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-[1.1]">
               <T v={profile.name} />
             </h1>
-          </Reveal>
-          <Reveal delay={200}>
+          </div>
+          <div>
             <p className="mt-3 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface py-2 pe-5 ps-2 text-lg font-semibold">
               <span className="btn-grad grid h-9 w-9 place-items-center rounded-xl">
                 <Icon name="code" size={18} />
               </span>
               <T v={profile.title} />
             </p>
-          </Reveal>
-          <Reveal delay={300}>
+          </div>
+          <div>
             <p className="mt-6 max-w-[46ch] text-lg">
               <T v={profile.role} />
             </p>
             <p className="mt-2 max-w-[46ch] text-muted">
               <T v={profile.intro} />
             </p>
-          </Reveal>
-          <Reveal
-            delay={400}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
               className="btn-grad inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-medium"
@@ -159,8 +156,8 @@ function Hero() {
               <T v={ui.hero.getInTouch} />
               <Icon name="send" size={18} className="rtl:-scale-x-100" />
             </a>
-          </Reveal>
-          <Reveal delay={500}>
+          </div>
+          <div>
             <ul className="mt-10 flex flex-wrap gap-3" dir="ltr">
               {profile.heroTech.map((t) => (
                 <li
@@ -174,42 +171,40 @@ function Hero() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal variant="zoom" delay={200}>
-          <div className="relative mx-auto aspect-square w-[min(84vw,27rem)]">
-            <span
-              className="ring-dashed absolute inset-0 rounded-full border border-dashed border-accent/40"
-              aria-hidden="true"
+        <div className="relative mx-auto aspect-square w-[min(84vw,27rem)]">
+          <span
+            className="ring-dashed absolute inset-0 rounded-full border border-dashed border-accent/40"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute inset-[10%] rounded-full border border-accent/25"
+            aria-hidden="true"
+          />
+          <div className="photo-ring absolute inset-[15%] rounded-full p-1.5">
+            <Image
+              src={photo.src}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              preload
+              sizes="(min-width: 1024px) 340px, 70vw"
+              className="h-full w-full rounded-full object-cover"
             />
-            <span
-              className="absolute inset-[10%] rounded-full border border-accent/25"
-              aria-hidden="true"
-            />
-            <div className="photo-ring absolute inset-[15%] rounded-full p-1.5">
-              <Image
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt}
-                priority
-                sizes="(min-width: 1024px) 340px, 70vw"
-                className="h-full w-full rounded-full object-cover"
-              />
-            </div>
-            {orbit.map((o) => (
-              <span
-                key={o.icon}
-                aria-hidden="true"
-                style={{ animationDelay: o.delay }}
-                className={`float absolute ${o.pos} ${o.size} grid place-items-center rounded-2xl border border-line bg-surface/90 text-accent shadow-lg backdrop-blur`}
-              >
-                <Icon name={o.icon} size={26} />
-              </span>
-            ))}
           </div>
-        </Reveal>
+          {orbit.map((o) => (
+            <span
+              key={o.icon}
+              aria-hidden="true"
+              style={{ animationDelay: o.delay }}
+              className={`float absolute ${o.pos} ${o.size} grid place-items-center rounded-2xl border border-line bg-surface/90 text-accent shadow-lg backdrop-blur`}
+            >
+              <Icon name={o.icon} size={26} />
+            </span>
+          ))}
+        </div>
       </div>
 
       <a

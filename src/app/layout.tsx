@@ -27,7 +27,13 @@ const initScript = `try{var d=document.documentElement;var s=localStorage.getIte
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="ltr"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

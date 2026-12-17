@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navItems, ui } from "@/data/content";
 import { Icon } from "./Icons";
@@ -38,7 +39,7 @@ export function Header({ home = false }: { home?: boolean }) {
         <T v={ui.skipToContent} />
       </a>
       <div className="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a
+        <Link
           href={home ? "#hero" : "/"}
           aria-label="Abdallah Anwar, home"
           className="flex items-center gap-3 text-xl font-bold"
@@ -49,13 +50,13 @@ export function Header({ home = false }: { home?: boolean }) {
           <span className="grad-text hidden sm:inline">
             <T v={{ en: "Abdallah Anwar", ar: "عبدالله أنور" }} />
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {navItems.map((n) => {
             const on = home && active === n.id;
             return (
-              <a
+              <Link
                 key={n.id}
                 href={href(n.id)}
                 aria-current={on ? "true" : undefined}
@@ -65,7 +66,7 @@ export function Header({ home = false }: { home?: boolean }) {
               >
                 <T v={n.label} />
                 <span className="nav-line" aria-hidden="true" data-on={on ? "" : undefined} />
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -95,7 +96,7 @@ export function Header({ home = false }: { home?: boolean }) {
           <ul className="mx-auto flex max-w-6xl flex-col">
             {navItems.map((n) => (
               <li key={n.id}>
-                <a
+                <Link
                   href={href(n.id)}
                   onClick={() => setOpen(false)}
                   className={`block rounded-lg px-3 py-3 ${
@@ -103,7 +104,7 @@ export function Header({ home = false }: { home?: boolean }) {
                   }`}
                 >
                   <T v={n.label} />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects, ui } from "@/data/content";
@@ -44,26 +45,29 @@ export default async function ProjectPage({
     <>
       <Header />
       <main id="main-content" className="hero-bg mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8">
-        <a href="/#projects" className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline underline-offset-4">
+        <Link
+          href="/#projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline underline-offset-4"
+        >
           <Icon name="arrowRight" size={16} className="-scale-x-100 rtl:scale-x-100" />
           <T v={ui.allProjects} />
-        </a>
+        </Link>
 
-        <Reveal>
-          <h1 className="grad-text tight mt-8 pb-2 text-5xl font-extrabold sm:text-7xl">
+        <div>
+          <h1 className="grad-text tight mt-8 pb-2 text-4xl font-extrabold sm:text-6xl lg:text-7xl">
             <T v={p.title} />
           </h1>
           <p className="mt-3 max-w-[44ch] text-xl sm:text-2xl">
             <T v={p.tagline} />
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={100} className="mt-10 flex flex-wrap items-center gap-4">
+        <div className="mt-10 flex flex-wrap items-center gap-4">
           {p.live ? (
             <a
               href={p.live}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-grad inline-flex items-center gap-2 rounded-xl px-7 py-3 font-medium"
             >
               <Icon name="eye" size={18} />
@@ -74,16 +78,16 @@ export default async function ProjectPage({
             <a
               href={p.repo}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-7 py-3 font-medium transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
               <Icon name="github" size={18} />
               <T v={ui.projects.source} />
             </a>
           ) : null}
-        </Reveal>
+        </div>
 
-        <Reveal delay={150}>
+        <Reveal delay={100}>
           <dl className="mt-14 grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-12">
             <div className="sm:col-span-3">
               <dt className="text-sm text-muted">
@@ -124,7 +128,7 @@ export default async function ProjectPage({
 
         <div className="mt-16 flex flex-col gap-14">
           {p.shots.length > 0 ? (
-            p.shots.map((s) => (
+            p.shots.map((s, i) => (
               <Reveal as="figure" key={s.src}>
                 <div className="overflow-hidden rounded-2xl border border-line bg-surface">
                   <Image
@@ -132,7 +136,8 @@ export default async function ProjectPage({
                     width={s.width}
                     height={s.height}
                     alt={s.alt}
-                    sizes="(min-width: 1152px) 1088px, 100vw"
+                    preload={i === 0}
+                    sizes="(min-width: 1152px) 1088px, 94vw"
                     className="h-auto w-full"
                   />
                 </div>
@@ -144,21 +149,25 @@ export default async function ProjectPage({
           ) : (
             <Reveal>
               <div className="overflow-hidden rounded-2xl border border-line">
-                <ProjectCover project={p} />
+                <ProjectCover
+                  project={p}
+                  sizes="(min-width: 1152px) 1088px, 94vw"
+                  large
+                />
               </div>
             </Reveal>
           )}
         </div>
 
         <Reveal className="mt-24 border-t border-line pt-8">
-          <a href={`/projects/${next.slug}`} className="group inline-block">
+          <Link href={`/projects/${next.slug}`} className="group inline-block">
             <span className="text-sm text-muted">
               <T v={ui.projects.eyebrow} />
             </span>
             <span className="tight mt-1 block text-3xl font-bold group-hover:text-accent sm:text-5xl">
               <T v={next.title} />
             </span>
-          </a>
+          </Link>
         </Reveal>
       </main>
       <Footer />

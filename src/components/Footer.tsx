@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { navItems, profile, ui } from "@/data/content";
 import { Icon } from "./Icons";
 import { T } from "./T";
@@ -22,7 +23,7 @@ export function Footer({ home = false }: { home?: boolean }) {
                 <a
                   href={l.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={l.label}
                   className="social-btn grid h-10 w-10 place-items-center rounded-full border border-line"
                 >
@@ -39,9 +40,9 @@ export function Footer({ home = false }: { home?: boolean }) {
           <ul className="mt-4 flex flex-col gap-2">
             {navItems.map((n) => (
               <li key={n.id}>
-                <a href={href(n.id)} className="text-muted transition-colors hover:text-accent">
+                <Link href={href(n.id)} className="text-muted transition-colors hover:text-accent">
                   <T v={n.label} />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
