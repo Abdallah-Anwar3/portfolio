@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { profile, projects, SITE_URL, ui } from "@/data/content";
+import { altText, profile, projects, SITE_URL, ui } from "@/data/content";
 import { BackToTop } from "@/components/BackToTop";
+import { BilingualImage } from "@/components/BilingualImage";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icons";
@@ -25,14 +25,19 @@ export async function generateMetadata({
   if (!p) return {};
 
   const url = `/projects/${p.slug}`;
+  const cover = p.cover;
+  const coverShot =
+    cover.type === "image"
+      ? p.shots.find((s) => s.src === cover.src) ?? p.shots[0]
+      : undefined;
   const ogImages =
-    p.cover.type === "image"
+    cover.type === "image"
       ? [
           {
-            url: p.cover.src,
-            width: p.cover.width,
-            height: p.cover.height,
-            alt: p.shots[0]?.alt ?? p.title.en,
+            url: cover.src,
+            width: cover.width,
+            height: cover.height,
+            alt: altText(coverShot?.alt, p.title.en),
           },
         ]
       : [
@@ -226,7 +231,7 @@ export default async function ProjectPage({
             p.shots.map((s, i) => (
               <Reveal as="figure" key={s.src}>
                 <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-                  <Image
+                  <BilingualImage
                     src={s.src}
                     width={s.width}
                     height={s.height}

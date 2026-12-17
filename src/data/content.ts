@@ -16,9 +16,14 @@ export type Shot = {
   src: string;
   width: number;
   height: number;
-  alt: string;
+  alt: string | L;
   caption: L;
 };
+
+export function altText(alt: string | L | undefined, fallback: string): string {
+  if (!alt) return fallback;
+  return typeof alt === "string" ? alt : alt.en;
+}
 
 export type Category = "fullstack" | "frontend";
 
@@ -437,14 +442,14 @@ export const projects: Project[] = [
     slug: "athar",
     year: "2026",
     category: "frontend",
-    title: { en: "Athar Al Oud", ar: "أثر العود" },
+    title: { en: "ATHAR AL OUD", ar: "أثر العود" },
     tagline: {
       en: "Arabic right-to-left perfume catalog with collections, smart filtering, and product pages.",
       ar: "كتالوج عربي RTL لبراند عطور يضم الأقسام والمنتجات والفلترة وصفحات تفصيلية لكل عطر.",
     },
     description: {
       en: [
-        "An Arabic, right-to-left storefront catalog for the Athar Al Oud perfume brand. Visitors browse curated collections, filter products by category and scent profile, and view dedicated product pages with fragrance notes.",
+        "An Arabic, right-to-left storefront catalog for the ATHAR AL OUD perfume brand. Visitors browse curated collections, filter products by category and scent profile, and view dedicated product pages with fragrance notes.",
         "Built with Next.js as a static export deployed on Cloudflare Pages for fast load times and clean SEO across every collection and product route.",
       ],
       ar: [
@@ -456,11 +461,63 @@ export const projects: Project[] = [
       en: "UI/UX design and front end",
       ar: "تصميم UI/UX والواجهة الأمامية",
     },
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    stack: ["Next.js", "React", "JavaScript", "Tailwind CSS"],
     live: "https://athar-aloud.pages.dev",
     repo: "https://github.com/Abdallah-Anwar3/Perfume-brand",
-    cover: { type: "wordmark", text: "أثر" },
-    shots: [],
+    cover: {
+      type: "image",
+      src: "/projects/athar/catalog.webp",
+      width: 1600,
+      height: 808,
+    },
+    shots: [
+      {
+        src: "/projects/athar/home.webp",
+        width: 1600,
+        height: 808,
+        alt: {
+          en: "ATHAR AL OUD home page hero featuring a crimson Balas Rose perfume bottle, Arabic brand heading, browse button, and shipping and deposit terms bar",
+          ar: "الواجهة الرئيسية لموقع أثر العود وتعرض زجاجة عطر بالاس روز الحمراء مع عنوان البراند وزر استعراض العطور وشريط الشحن والدفع",
+        },
+        caption: { en: "Home page hero", ar: "الواجهة الرئيسية" },
+      },
+      {
+        src: "/projects/athar/catalog.webp",
+        width: 1600,
+        height: 808,
+        alt: {
+          en: "ATHAR AL OUD products catalog with the Diamond collection filter active, scent family chips, search bar, sort menu, and four discounted perfume cards",
+          ar: "صفحة منتجات أثر العود بفلتر قسم دايموند مفعّل، مع فلاتر العائلات العطرية وشريط البحث والترتيب وبطاقات العطور بالخصومات",
+        },
+        caption: {
+          en: "Products catalog: Diamond filter active",
+          ar: "صفحة المنتجات: فلتر دايموند",
+        },
+      },
+      {
+        src: "/projects/athar/product.webp",
+        width: 1600,
+        height: 808,
+        alt: {
+          en: "Purple Heart Diamond product page showing the bottle photo, 150 ml price with 10% discount, quantity selector, WhatsApp order and bag actions, and olfactory pyramid section",
+          ar: "صفحة عطر بيربل هارت دايموند وتعرض صورة الزجاجة والسعر بعد خصم 10% ومحدد الكمية وأزرار الطلب عبر واتساب والسلة والهرم العطري",
+        },
+        caption: {
+          en: "Product page: Purple Heart Diamond",
+          ar: "صفحة المنتج: بيربل هارت دايموند",
+        },
+      },
+      {
+        src: "/projects/athar/collections.webp",
+        width: 1600,
+        height: 808,
+        alt: {
+          en: "ATHAR AL OUD collections page showing cards for the Diamond, Tobacco, and Musk fragrance lines with item counts and short Arabic descriptions",
+          ar: "صفحة أقسام أثر العود وتعرض بطاقات مجموعات دايموند وتوباكو ومسك مع عدد المنتجات ووصف مختصر لكل قسم",
+        },
+        caption: { en: "Collections overview", ar: "صفحة الأقسام" },
+      },
+    ],
   },
 ];
 

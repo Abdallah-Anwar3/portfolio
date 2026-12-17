@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/content";
+import { BilingualImage } from "./BilingualImage";
 
 /** The card image for a project: a screenshot, a logo, or a typographic tile. */
 export function ProjectCover({
@@ -14,12 +15,13 @@ export function ProjectCover({
   const c = project.cover;
 
   if (c.type === "image") {
+    const matchedShot = project.shots.find((s) => s.src === c.src);
     return (
-      <Image
+      <BilingualImage
         src={c.src}
         width={c.width}
         height={c.height}
-        alt={project.shots[0]?.alt ?? project.title.en}
+        alt={matchedShot?.alt ?? project.shots[0]?.alt ?? project.title}
         sizes={sizes}
         className="h-auto w-full"
       />
