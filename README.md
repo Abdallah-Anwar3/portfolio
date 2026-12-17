@@ -59,11 +59,18 @@ Everything you read on the site is in `src/data/content.ts` and `src/data/extra.
 
 ## Contact form
 
-The form posts to [FormSubmit](https://formsubmit.co), which forwards the message to the inbox in `FORM_ENDPOINT` (`src/data/extra.ts`). The first message you send after changing the email asks you to confirm it once by email. If a message cannot be sent, the form shows a link to email me instead.
+The form posts to [Web3Forms](https://web3forms.com) with a 10-second timeout (`AbortController`), honeypot anti-spam (`botcheck`), and an automatic `mailto:` fallback if the request fails or times out.
+
+1. Get a free Access Key for your email from [web3forms.com](https://web3forms.com) (no credit card or custom domain required).
+2. Copy `.env.example` to `.env.local` and set:
+
+```bash
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_access_key_here
+```
 
 ## Deploy
 
-Import the repository in [Vercel](https://vercel.com/new). The defaults work for Next.js, so there are no environment variables to set.
+Import the repository in [Vercel](https://vercel.com/new), then add the `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` environment variable under **Project Settings → Environment Variables** (for Production, Preview, and Development) and redeploy so the contact form can send messages.
 
 ## Contact
 

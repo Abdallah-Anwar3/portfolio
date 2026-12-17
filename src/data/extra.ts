@@ -121,6 +121,10 @@ export const formText = {
     en: "The message could not be sent. Please try again, or email me directly.",
     ar: "تعذّر إرسال الرسالة. حاول مرة أخرى، أو راسلني على البريد مباشرة.",
   } as L,
+  timeout: {
+    en: "The request timed out. Please try again, or email me directly.",
+    ar: "انتهت مهلة الإرسال. حاول مرة أخرى، أو راسلني على البريد مباشرة.",
+  } as L,
   note: {
     en: "Your message goes straight to my inbox.",
     ar: "رسالتك تصل مباشرة إلى بريدي.",
@@ -129,5 +133,5 @@ export const formText = {
   topButton: { en: "Back to top", ar: "العودة لأعلى" } as L,
 };
 
-/** Where the contact form posts. FormSubmit forwards the message to this inbox. */
-export const FORM_ENDPOINT = "https://formsubmit.co/ajax/anwer3652@gmail.com";
+/** Web3Forms API endpoint used by the contact form. */
+export const FORM_ENDPOINT = "https://api.web3forms.com/submit";
