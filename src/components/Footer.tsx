@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navItems, profile, ui } from "@/data/content";
 import { Icon } from "./Icons";
+import { SocialLinks } from "./SocialLinks";
 import { T } from "./T";
 
 /** `home` is true on the home page, where links are in-page anchors. */
@@ -17,21 +18,7 @@ export function Footer({ home = false }: { home?: boolean }) {
           <p className="mt-3 max-w-[40ch] text-muted">
             <T v={profile.footerBio} />
           </p>
-          <ul className="mt-6 flex gap-3">
-            {profile.links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={l.label}
-                  className="social-btn grid h-10 w-10 place-items-center rounded-full border border-line"
-                >
-                  <Icon name={l.kind} size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks variant="footer" className="mt-6" />
         </div>
         <div className="lg:col-span-3">
           <p className="font-bold">
@@ -77,7 +64,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-muted sm:px-8">
+        <p className="mx-auto max-w-6xl py-6 pe-20 ps-5 text-sm text-muted sm:px-8">
           &copy; 2026 <T v={profile.name} />. <T v={ui.footer.built} />
         </p>
       </div>

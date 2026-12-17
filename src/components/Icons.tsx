@@ -1,3 +1,5 @@
+import { siWhatsapp } from "simple-icons";
+
 export type IconName =
   | "mail"
   | "whatsapp"
@@ -21,19 +23,11 @@ export type IconName =
   | "briefcase"
   | "arrowRight";
 
-const paths: Record<IconName, React.ReactNode> = {
+const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
   mail: (
     <>
       <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
       <path d="m22 6-10 7L2 6" />
-    </>
-  ),
-  whatsapp: (
-    <>
-      <path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z" />
-      <g transform="translate(7.2 7.2) scale(0.4)" strokeWidth="3.6">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-      </g>
     </>
   ),
   pin: (
@@ -149,6 +143,20 @@ export function Icon({
   size?: number;
   className?: string;
 }) {
+  if (name === "whatsapp") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="currentColor"
+        aria-hidden="true"
+        className={className}
+      >
+        <path d={siWhatsapp.path} />
+      </svg>
+    );
+  }
   return (
     <svg
       viewBox="0 0 24 24"

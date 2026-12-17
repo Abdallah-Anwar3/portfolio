@@ -22,6 +22,7 @@ import { Header } from "@/components/Header";
 import { Icon, TechIcon, type IconName } from "@/components/Icons";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Reveal } from "@/components/Reveal";
+import { SocialLinks } from "@/components/SocialLinks";
 import { Paragraphs, T } from "@/components/T";
 
 const homeJsonLd = {
@@ -45,7 +46,9 @@ const homeJsonLd = {
         "@type": "CollegeOrUniversity",
         name: "Zagazig University",
       },
-      sameAs: profile.links.map((l) => l.href),
+      sameAs: profile.links
+        .filter((l) => l.kind !== "whatsapp")
+        .map((l) => l.href),
       knowsAbout: Array.from(new Set(skills.flatMap((s) => s.items))),
     },
     {
@@ -357,21 +360,7 @@ function About() {
             ))}
           </div>
           <Reveal delay={150}>
-            <ul className="mt-6 flex gap-3">
-              {profile.links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={l.label}
-                    className="social-btn grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface"
-                  >
-                    <Icon name={l.kind} size={20} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks variant="card" className="mt-6" />
           </Reveal>
         </div>
 
@@ -598,21 +587,7 @@ function Contact() {
           <p className="mt-8 text-sm text-muted">
             <T v={ui.contact.follow} />
           </p>
-          <ul className="mt-3 flex gap-3">
-            {profile.links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={l.label}
-                  className="social-btn grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface"
-                >
-                  <Icon name={l.kind} size={20} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks variant="card" className="mt-3" />
         </Reveal>
         <Reveal delay={120} className="lg:col-span-7">
           <ContactForm />

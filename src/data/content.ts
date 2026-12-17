@@ -43,7 +43,7 @@ export type Project = {
   shots: Shot[];
 };
 
-export type SocialKind = "linkedin" | "github" | "facebook";
+export type SocialKind = "whatsapp" | "linkedin" | "github" | "facebook";
 
 export const profile = {
   name: { en: "Abdallah Anwar", ar: "عبدالله أنور" },
@@ -106,18 +106,23 @@ export const profile = {
   location: { en: "Egypt", ar: "مصر" },
   links: [
     {
+      kind: "whatsapp" as SocialKind,
+      label: { en: "WhatsApp", ar: "واتساب" } as L,
+      href: "https://wa.me/201111261218?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9",
+    },
+    {
       kind: "linkedin" as SocialKind,
-      label: "LinkedIn",
+      label: { en: "LinkedIn", ar: "لينكدإن" } as L,
       href: "https://www.linkedin.com/in/abdallah-anwar0/",
     },
     {
       kind: "github" as SocialKind,
-      label: "GitHub",
+      label: { en: "GitHub", ar: "جيت هب" } as L,
       href: "https://github.com/Abdallah-Anwar3",
     },
     {
       kind: "facebook" as SocialKind,
-      label: "Facebook",
+      label: { en: "Facebook", ar: "فيسبوك" } as L,
       href: "https://www.facebook.com/abdallah.anwar.790454",
     },
   ],
