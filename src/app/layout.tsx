@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description,
     images: ["/me.webp"],
   },
+  verification: { google: "P-f_x8BLcCcRjhLX8l4v1hi7V4D69cefLkAdftyVi9Q" },
 };
 
 // Runs before first paint: saved language (or Arabic for Arabic browsers), saved theme (dark by default),
