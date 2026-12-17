@@ -12,13 +12,11 @@ export const metadata: Metadata = {
     type: "website",
     title: "Abdallah Anwar | Full-stack developer",
     description,
-    images: [{ url: "/me.webp", width: 640, height: 640, alt: "Abdallah Anwar" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Abdallah Anwar | Full-stack developer",
     description,
-    images: ["/me.webp"],
   },
   verification: { google: "P-f_x8BLcCcRjhLX8l4v1hi7V4D69cefLkAdftyVi9Q" },
 };
