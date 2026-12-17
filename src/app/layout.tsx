@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/data/content";
 import "./globals.css";
 
 const description =
   "Portfolio of Abdallah Anwar, a full-stack developer working with React, Next.js and Node.js. Projects, skills, and contact details, in English and Arabic.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-abdallah-anwar.vercel.app"),
-  title: "Abdallah Anwar | Full-stack developer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Abdallah Anwar | Full-Stack Developer",
+    template: "%s | Abdallah Anwar",
+  },
   description,
+  authors: [{ name: "Abdallah Anwar", url: SITE_URL }],
+  creator: "Abdallah Anwar",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Abdallah Anwar | Full-stack developer",
+    url: "/",
+    siteName: "Abdallah Anwar",
+    locale: "en_US",
+    alternateLocale: ["ar_EG"],
+    title: "Abdallah Anwar | Full-Stack Developer",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdallah Anwar | Full-stack developer",
+    title: "Abdallah Anwar | Full-Stack Developer",
     description,
   },
   verification: { google: "P-f_x8BLcCcRjhLX8l4v1hi7V4D69cefLkAdftyVi9Q" },

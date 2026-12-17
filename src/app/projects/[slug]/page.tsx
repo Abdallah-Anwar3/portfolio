@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { projects, ui } from "@/data/content";
+import { profile, projects, SITE_URL, ui } from "@/data/content";
 import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -23,9 +23,44 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
+
+  const url = `/projects/${p.slug}`;
+  const ogImages =
+    p.cover.type === "image"
+      ? [
+          {
+            url: p.cover.src,
+            width: p.cover.width,
+            height: p.cover.height,
+            alt: p.shots[0]?.alt ?? p.title.en,
+          },
+        ]
+      : [
+          {
+            url: "/opengraph-image.png",
+            width: 1200,
+            height: 630,
+            alt: `${p.title.en} | ${profile.name.en}`,
+          },
+        ];
+
   return {
-    title: `${p.title.en} | Abdallah Anwar`,
+    title: p.title.en,
     description: p.tagline.en,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${p.title.en} | ${profile.name.en}`,
+      description: p.tagline.en,
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.title.en} | ${profile.name.en}`,
+      description: p.tagline.en,
+      images: ogImages.map((img) => img.url),
+    },
   };
 }
 
@@ -40,9 +75,69 @@ export default async function ProjectPage({
 
   const index = projects.findIndex((x) => x.slug === slug);
   const next = projects[(index + 1) % projects.length];
+  const projectUrl = `${SITE_URL}/projects/${p.slug}`;
+  const coverImage =
+    p.cover.type === "image"
+      ? `${SITE_URL}${p.cover.src}`
+      : `${SITE_URL}/opengraph-image.png`;
+
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: p.title.en,
+        alternateName: p.title.ar !== p.title.en ? p.title.ar : undefined,
+        description: p.tagline.en,
+        url: p.live ?? projectUrl,
+        mainEntityOfPage: projectUrl,
+        image: coverImage,
+        applicationCategory: "WebApplication",
+        operatingSystem: "Any",
+        dateCreated: p.year,
+        keywords: p.stack.join(", "),
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: profile.name.en,
+          url: SITE_URL,
+        },
+        ...(p.repo ? { sameAs: [p.repo] } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${SITE_URL}/#projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: p.title.en,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
       <main id="main-content" className="hero-bg mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8">
         <Link
@@ -162,7 +257,7 @@ export default async function ProjectPage({
         <Reveal className="mt-24 border-t border-line pt-8">
           <Link href={`/projects/${next.slug}`} className="group inline-block">
             <span className="text-sm text-muted">
-              <T v={ui.projects.eyebrow} />
+              <T v={ui.nextProject} />
             </span>
             <span className="tight mt-1 block text-3xl font-bold group-hover:text-accent sm:text-5xl">
               <T v={next.title} />

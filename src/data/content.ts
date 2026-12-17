@@ -3,6 +3,8 @@
  * and drop its images in public/projects/<slug>/. Nothing else needs to change.
  */
 
+export const SITE_URL = "https://portfolio-abdallah-anwar.vercel.app";
+
 export type L = { en: string; ar: string };
 
 export type Cover =
@@ -555,6 +557,7 @@ export const ui = {
     stack: { en: "Built with", ar: "التقنيات" } as L,
   },
   allProjects: { en: "All projects", ar: "كل المشاريع" } as L,
+  nextProject: { en: "Next project", ar: "المشروع التالي" } as L,
   skipToContent: {
     en: "Skip to main content",
     ar: "تخطَّ إلى المحتوى الرئيسي",

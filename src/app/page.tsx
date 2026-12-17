@@ -3,6 +3,7 @@ import {
   experience,
   profile,
   projects,
+  SITE_URL,
   skills,
   ui,
   type L,
@@ -23,9 +24,50 @@ import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Reveal } from "@/components/Reveal";
 import { T } from "@/components/T";
 
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: profile.name.en,
+      alternateName: profile.name.ar,
+      url: SITE_URL,
+      image: `${SITE_URL}${profile.photo.src}`,
+      jobTitle: profile.title.en,
+      description: profile.role.en,
+      email: `mailto:${profile.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "EG",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Zagazig University",
+      },
+      sameAs: profile.links.map((l) => l.href),
+      knowsAbout: Array.from(new Set(skills.flatMap((s) => s.items))),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: `${profile.name.en} | ${profile.title.en}`,
+      inLanguage: ["en", "ar"],
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header home />
       <main id="main-content">
         <Hero />
