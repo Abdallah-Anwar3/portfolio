@@ -46,9 +46,16 @@ const homeJsonLd = {
         "@type": "CollegeOrUniversity",
         name: "Zagazig University",
       },
-      sameAs: profile.links
-        .filter((l) => l.kind !== "whatsapp")
-        .map((l) => l.href),
+        sameAs: [
+          "https://www.linkedin.com/in/abdallah-anwar0/",
+          "https://github.com/Abdallah-Anwar3",
+          "https://www.facebook.com/abdallah.anwar.790454",
+          "https://www.kaggle.com/abdallahanwar0",
+          "https://dev.to/abdallah_anwar",
+          "https://wuzzuf.net/me/abdallah-anwar-3b342a8b21",
+          "https://mostaql.com/u/Abdallah_Anwar0",
+          "https://x.com/AbdallahAnwar0",
+        ],
       knowsAbout: Array.from(new Set(skills.flatMap((s) => s.items))),
     },
     {
