@@ -51,35 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React loads. */}
       <body className="min-h-screen" suppressHydrationWarning>
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Abdallah Anwar",
-              alternateName: "عبدالله أنور",
-              jobTitle: "Full-Stack Developer",
-              description: "Full-stack developer building Arabic-first web apps with React, Next.js and Node.js.",
-              url: "https://portfolio-abdallah-anwar.vercel.app",
-              image: "https://portfolio-abdallah-anwar.vercel.app/opengraph-image.png",
-              alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "Zagazig University"
-              },
-              knowsAbout: ["React", "Next.js", "Node.js", "JavaScript", "TypeScript", "MongoDB", "Supabase"],
-              sameAs: [
-                "https://github.com/Abdallah-Anwar3",
-                "https://linkedin.com/in/abdallah-anwar0",
-                "https://www.kaggle.com/abdallahanwar0",
-                "https://dev.to/abdallah_anwar",
-                "https://wuzzuf.net/me/abdallah-anwar-3b342a8b21",
-                "https://mostaql.com/u/Abdallah_Anwar0",
-                "https://x.com/AbdallahAnwar0"
-              ]
-            }),
-          }}
-        />
       </body>
     </html>
   );
