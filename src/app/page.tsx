@@ -55,6 +55,7 @@ const homeJsonLd = {
           "https://wuzzuf.net/me/abdallah-anwar-3b342a8b21",
           "https://mostaql.com/u/Abdallah_Anwar0",
           "https://x.com/AbdallahAnwar0",
+          "https://stackoverflow.com/users/33396609/abdallah-anwar"
         ],
       knowsAbout: Array.from(new Set(skills.flatMap((s) => s.items))),
     },
